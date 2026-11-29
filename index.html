@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VP Pharma — Premium Peptides & Oils</title>
+  <meta name="description" content="VP Pharma — High-quality research peptides and oils. Order privately via Threema.">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --accent: #00d4aa;
+      --accent2: #00a8e8;
+      --text: #e8eef4;
+      --muted: #8b9bb4;
+      --border: #2d3d52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p { color: var(--muted); margin-top: 0.5rem; font-size: 1.1rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    .order-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .order-banner img { width: 180px; height: 180px; border-radius: 12px; background: white; padding: 8px; }
+    .order-banner h2 { margin-bottom: 0.5rem; color: var(--accent); }
+    .order-banner a.btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0f1419;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .order-banner a.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,212,170,0.3); }
+    .search-box {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .search-box input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .category { margin: 2.5rem 0; }
+    .category h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .card .price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .card .size { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .card .qty {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .card .qty label { font-size: 0.85rem; color: var(--muted); }
+    .card .qty input {
+      width: 60px;
+      padding: 0.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      text-align: center;
+      font-size: 1rem;
+    }
+    .order-summary {
+      position: sticky;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: none;
+      z-index: 100;
+    }
+    .order-summary.visible { display: block; }
+    .order-summary .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .order-summary .total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .order-summary .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0f1419;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .order-summary .btn:hover { transform: translateY(-1px); }
+    .order-details {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 400px;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      .order-banner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>VP Pharma</h1>
+    <p>Premium Research Peptides & Oils</p>
+  </header>
+
+  <div class="container">
+    <div class="order-banner">
+      <div>
+        <h2>Order via Threema</h2>
+        <p>Scan the QR code or tap the button below to message us directly.<br>Private, fast, and secure.</p>
+        <a class="btn" href="https://threema.id/D3SJ2S6A" target="_blank">Message on Threema</a>
+        <p style="margin-top:0.8rem;font-size:0.95rem;">Threema ID: <strong>D3SJ2S6A</strong></p>
+      </div>
+      <img src="threema_qr.png" alt="Threema QR Code">
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search products..." oninput="filterProducts()">
+    </div>
+
+    <div id="catalog"></div>
+  </div>
+
+  <div class="order-summary" id="orderSummary">
+    <div class="inner">
+      <div>
+        <div class="total" id="orderTotal">Total: $0</div>
+        <div class="order-details" id="orderDetails">No items selected</div>
+      </div>
+      <button class="btn" onclick="sendOrder()">Send Order via Threema</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>VP Pharma • Research use only • Orders placed via Threema</p>
+    <p style="margin-top:0.5rem;">Payment: PayID or Bank Transfer</p>
+  </footer>
+
+  <script>
+    const products = [
+      // HGH
+      { cat: "HGH", name: "HGH 100iu", price: 280, unit: "/kit" },
+      { cat: "HGH", name: "HGH 150iu", price: 400, unit: "/kit" },
+      { cat: "HGH", name: "HGH 240iu", price: 650, unit: "/kit" },
+      // Retatrutide
+      { cat: "Retatrutide", name: "Reta 10mg", price: 120, unit: "/vial" },
+      { cat: "Retatrutide", name: "Reta 20mg", price: 200, unit: "/vial" },
+      { cat: "Retatrutide", name: "Reta 30mg", price: 270, unit: "/vial" },
+      // Other Peptides
+      { cat: "Peptides", name: "MOTS-c 10mg", price: 70, unit: "/vial" },
+      { cat: "Peptides", name: "MOTS-c 20mg", price: 130, unit: "/vial" },
+      { cat: "Peptides", name: "MOTS-c 40mg", price: 240, unit: "/vial" },
+      { cat: "Peptides", name: "SS-31 50mg", price: 250, unit: "/vial" },
+      { cat: "Peptides", name: "HCG 10000iu", price: 160, unit: "/vial" },
+      { cat: "Peptides", name: "Glow 70mg", price: 140, unit: "/vial" },
+      { cat: "Peptides", name: "Klow 80mg", price: 165, unit: "/vial" },
+      { cat: "Peptides", name: "BPC-157 10mg", price: 80, unit: "/vial" },
+      { cat: "Peptides", name: "TB-500 10mg", price: 100, unit: "/vial" },
+      { cat: "Peptides", name: "BPC-157 + TB-500", price: 170, unit: "/vial", size: "10mg + 10mg" },
+      { cat: "Peptides", name: "NAD+ 500mg", price: 80, unit: "/vial" },
+      { cat: "Peptides", name: "Melanotan II 10mg", price: 50, unit: "/vial" },
+      { cat: "Peptides", name: "GHK-Cu 50mg", price: 50, unit: "/vial" },
+      { cat: "Peptides", name: "GHK-Cu 100mg", price: 80, unit: "/vial" },
+      { cat: "Peptides", name: "AHK-Cu 50mg", price: 60, unit: "/vial" },
+      { cat: "Peptides", name: "AHK-Cu 100mg", price: 100, unit: "/vial" },
+      { cat: "Peptides", name: "DSIP 5mg", price: 50, unit: "/vial" },
+      { cat: "Peptides", name: "DSIP 10mg", price: 70, unit: "/vial" },
+      { cat: "Peptides", name: "Thymosin Alpha-1 10mg", price: 120, unit: "/vial" },
+      { cat: "Peptides", name: "L-Carnitine 600mg", price: 50, unit: "/vial" },
+      { cat: "Peptides", name: "KPV 10mg", price: 60, unit: "/vial" },
+      { cat: "Peptides", name: "Kisspeptin 10mg", price: 80, unit: "/vial" },
+      { cat: "Peptides", name: "5-Amino-1MQ", price: 100, unit: "/vial" },
+      { cat: "Peptides", name: "Ara-290 10mg", price: 70, unit: "/vial" },
+      { cat: "Peptides", name: "PT-141 10mg", price: 60, unit: "/vial" },
+      { cat: "Peptides", name: "Selank 10mg", price: 60, unit: "/vial" },
+      { cat: "Peptides", name: "Semax 10mg", price: 60, unit: "/vial" },
+      { cat: "Peptides", name: "Tesamorelin 20mg", price: 250, unit: "/vial" },
+      { cat: "Peptides", name: "CJC + Ipamorelin", price: 90, unit: "/vial", size: "5mg + 5mg" },
+      // Oils / AAS
+      { cat: "Oils", name: "Test E 250mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "Test P 100mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "Sustanon 250mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "Mast E 250mg", price: 120, unit: "/vial" },
+      { cat: "Oils", name: "NPP 100mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "Primo 100mg", price: 180, unit: "/vial" },
+      { cat: "Oils", name: "Tren A 100mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "Tren E 200mg", price: 100, unit: "/vial" },
+      { cat: "Oils", name: "EQ 200mg", price: 100, unit: "/vial" },
+      // Accessories
+      { cat: "Accessories", name: "Bac Water 10ml", price: 10, unit: "/vial" },
+      { cat: "Accessories", name: "Beginner Starter Pack", price: 40, unit: "" },
+      { cat: "Accessories", name: "Insulin Needles 0.5ml", price: 10, unit: "/pack" },
+      { cat: "Accessories", name: "Reusable Peptide Pen", price: 30, unit: "" },
+      { cat: "Accessories", name: "Peptide Pen Starter Pack", price: 45, unit: "" },
+      { cat: "Accessories", name: "Express Post", price: 15, unit: "" }
+    ];
+
+    const quantities = {};
+
+    function render(filtered = products) {
+      const catalog = document.getElementById('catalog');
+      const cats = [...new Set(filtered.map(p => p.cat))];
+      catalog.innerHTML = cats.map(cat => `
+        <section class="category">
+          <h2>${cat}</h2>
+          <div class="grid">
+            ${filtered.filter(p => p.cat === cat).map(p => `
+              <div class="card" data-name="${p.name}">
+                <h3>${p.name}</h3>
+                <div class="price">$${p.price}${p.unit}</div>
+                ${p.size ? `<div class="size">${p.size}</div>` : ''}
+                <div class="qty">
+                  <label>Qty:</label>
+                  <input type="number" min="0" max="20" value="${quantities[p.name] || 0}" data-price="${p.price}" data-name="${p.name}" onchange="updateOrder()">
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+      updateOrder();
+    }
+
+    function filterProducts() {
+      const q = document.getElementById('search').value.toLowerCase();
+      const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
+      );
+      render(filtered);
+    }
+
+    function updateOrder() {
+      const inputs = document.querySelectorAll('.qty input');
+      let total = 0;
+      let lines = [];
+      inputs.forEach(input => {
+        const qty = parseInt(input.value) || 0;
+        const name = input.dataset.name;
+        quantities[name] = qty;
+        if (qty > 0) {
+          const price = parseFloat(input.dataset.price);
+          total += qty * price;
+          lines.push(`${qty}x ${name} ($${price} ea)`);
+        }
+      });
+
+      const summary = document.getElementById('orderSummary');
+      const totalEl = document.getElementById('orderTotal');
+      const detailsEl = document.getElementById('orderDetails');
+
+      if (total > 0) {
+        summary.classList.add('visible');
+        totalEl.textContent = `Total: $${total}`;
+        detailsEl.textContent = lines.join(' • ');
+      } else {
+        summary.classList.remove('visible');
+      }
+    }
+
+    function sendOrder() {
+      let lines = [];
+      let total = 0;
+      for (const [name, qty] of Object.entries(quantities)) {
+        if (qty > 0) {
+          const product = products.find(p => p.name === name);
+          if (product) {
+            total += qty * product.price;
+            lines.push(`${qty}x ${name} - $${qty * product.price}`);
+          }
+        }
+      }
+
+      if (lines.length === 0) return;
+
+      const message = encodeURIComponent(
+        `Hi VP Pharma, I'd like to order:\n\n${lines.join('\n')}\n\nTotal: $${total}\n\nPlease confirm availability and payment details.`
+      );
+      window.open(`https://threema.id/D3SJ2S6A?text=${message}`, '_blank');
+    }
+
+    render();
+  </script>
+</body>
+</html>
